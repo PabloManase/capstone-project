@@ -5,7 +5,7 @@ from .models import CustomUser, Article, Newsletter, Publisher
 
 class CustomUserCreationForm(UserCreationForm):
     """
-    Form for registering new users with role selection.
+    This is a form for registering new users with role selection.
     Inherits from Django's built-in UserCreationForm.
     """
     class Meta:
@@ -22,7 +22,7 @@ class CustomUserCreationForm(UserCreationForm):
 
 class ArticleForm(forms.ModelForm):
     """
-    Form for journalists to submit or edit articles.
+    This is a form for journalists to submit or edit articles.
     """
     class Meta:
         model = Article
@@ -39,7 +39,7 @@ class ArticleForm(forms.ModelForm):
 
 class NewsletterForm(forms.ModelForm):
     """
-    Form for creating or editing newsletters.
+    This is a form for creating or editing newsletters.
     """
     class Meta:
         model = Newsletter
@@ -55,7 +55,7 @@ class NewsletterForm(forms.ModelForm):
 
 class PublisherForm(forms.ModelForm):
     """
-    Form for creating a new publisher.
+    This is a form for creating a new publisher.
     Used by editors or admin users.
     """
     class Meta:
