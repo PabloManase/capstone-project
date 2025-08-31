@@ -4,7 +4,7 @@ from django.contrib.auth.models import AbstractUser
 
 class CustomUser(AbstractUser):
     """
-    Custom user model extending Django's AbstractUser.
+    This is a custom user model that extends Django's AbstractUser.
 
     Attributes:
         role (str): The user's role in the system ('reader', 'editor',
@@ -42,7 +42,7 @@ class CustomUser(AbstractUser):
 
 class Publisher(models.Model):
     """
-    Represents a publishing company or organization.
+    this model represents a publishing company or organization.
 
     Attributes:
         name (str): Name of the publisher.
@@ -68,7 +68,7 @@ class Publisher(models.Model):
 
 class Article(models.Model):
     """
-    Represents a news article submitted by a journalist.
+    This model represents a news article submitted by a journalist.
 
     Attributes:
         title (str): Title of the article.
@@ -102,7 +102,7 @@ class Article(models.Model):
 
 class Newsletter(models.Model):
     """
-    Model representing a newsletter publication.
+    This model represents a newsletter publication.
 
     Attributes:
         title (str): The title of the newsletter.

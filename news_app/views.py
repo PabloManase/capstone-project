@@ -16,7 +16,7 @@ from .forms import (
 
 def register_user(request):
     """
-    Handle user registration.
+    This view handles user registration.
     Creates a new user and logs them in upon successful registration.
     """
     if request.method == 'POST':
@@ -32,7 +32,7 @@ def register_user(request):
 
 def login_user(request):
     """
-    Authenticate and log in a user.
+    This view authenticates and log in a user.
     """
     if request.method == 'POST':
         username = request.POST['username']
@@ -47,7 +47,7 @@ def login_user(request):
 @login_required
 def logout_user(request):
     """
-    Log out the current user.
+    This view logs out the current user.
     """
     logout(request)
     return redirect('login')
@@ -58,7 +58,7 @@ def logout_user(request):
 @user_passes_test(lambda u: u.role == 'editor')
 def approve_article(request, article_id):
     """
-    Allow editors to approve submitted articles.
+    Thiss view allows editors to approve submitted articles.
     """
     article = get_object_or_404(Article, id=article_id)
     article.is_approved = True
@@ -68,14 +68,14 @@ def approve_article(request, article_id):
 
 def home(request):
     """
-    Render the homepage.
+    this view renders the homepage.
     """
     return render(request, 'news_app/home.html')
 
 
 def article_list(request):
     """
-    List all approved articles.
+    Thiss view listss all approved articles.
     """
     articles = Article.objects.filter(is_approved=True)
     return render(request, 'news_app/article_list.html',
@@ -83,6 +83,7 @@ def article_list(request):
 
 
 def is_journalist(user):
+    """This is a helper function"""
     return user.is_authenticated and user.role == 'journalist'
 
 
@@ -91,7 +92,7 @@ def is_journalist(user):
 @user_passes_test(is_journalist)
 def submit_article(request):
     """
-    Allow journalists to submit new articles.
+    This view allows journalists to submit new articles.
     """
     if request.method == 'POST':
         form = ArticleForm(request.POST)
@@ -109,7 +110,7 @@ def submit_article(request):
 @user_passes_test(lambda u: u.role in ['admin', 'editor'])
 def create_publisher(request):
     """
-    Allow admins or editors to create a new publisher.
+    This view allows admins or editors to create a new publisher.
     """
     if request.method == 'POST':
         form = PublisherForm(request.POST)
@@ -125,7 +126,7 @@ def create_publisher(request):
 @login_required
 def subscribe_to_publisher(request, publisher_id):
     """
-    Allow readers to subscribe to a publisher.
+    This view allows readers to subscribe to a publisher.
     """
     publisher = get_object_or_404(Publisher, id=publisher_id)
     if request.user.role == 'reader':
@@ -136,7 +137,7 @@ def subscribe_to_publisher(request, publisher_id):
 @login_required
 def subscribe_to_journalist(request, journalist_id):
     """
-    Allow readers to subscribe to a journalist.
+    This view allows readers to subscribe to a journalist.
     """
     journalist = get_object_or_404(CustomUser, id=journalist_id)
     if request.user.role == 'reader':
@@ -149,7 +150,8 @@ def subscribe_to_journalist(request, journalist_id):
 @user_passes_test(lambda u: u.role == 'journalist')
 def create_newsletter(request):
     """
-    Allow journalists to create a newsletter and send it to their followers.
+    This view allows journalists to create a newsletter and send it to
+    their followers.
     """
     if request.method == 'POST':
         form = NewsletterForm(request.POST)
@@ -175,7 +177,7 @@ def create_newsletter(request):
 @login_required
 def reader_dashboard(request):
     """
-    Display a dashboard for readers with articles from followed
+    Thi view displays a dashboard for readers with articles from followed
     journalists and publishers.
     """
     if request.user.role != 'reader':
@@ -201,7 +203,8 @@ def reader_dashboard(request):
 @role_required(['journalist'])
 def journalist_dashboard(request):
     """
-    Display a dashboard for journalists with their articles and followers.
+    Thi view displays a dashboard for journalists with their articles
+    and followers.
     """
     if request.user.role != 'journalist':
         return redirect('home')
@@ -217,7 +220,7 @@ def journalist_dashboard(request):
 @user_passes_test(lambda u: u.role == 'editor')
 def editor_dashboard(request):
     """
-    Display a dashboard for editors with all unapproved
+    This view displays a dashboard for editors with all unapproved
     articles and newsletters.
     """
     articles = Article.objects.filter(is_approved=False)
@@ -231,7 +234,8 @@ def editor_dashboard(request):
 @user_passes_test(lambda u: u.role == 'journalist')
 def newsletter_list(request):
     """
-    Display a list of newsletters created by the current journalist.
+    Thiss view displays a list of newsletters created by the current
+    journalist.
     """
     newsletters = request.user.newsletter_set.all()
     return render(request, 'news_app/newsletter_list.html',
@@ -243,7 +247,7 @@ def newsletter_list(request):
 @user_passes_test(lambda u: u.role == 'journalist')
 def update_newsletter(request, pk):
     """
-    Allow journalists to update an existing newsletter.
+    This view allows journalists to update an existing newsletter.
     """
     newsletter = get_object_or_404(request.user.newsletter_set, pk=pk)
     if request.method == 'POST':
@@ -259,7 +263,7 @@ def update_newsletter(request, pk):
 @user_passes_test(lambda u: u.role == 'journalist')
 def delete_newsletter(request, pk):
     """
-    Allow journalists to delete a newsletter.
+    This view allows journalists to delete a newsletter.
     """
     newsletter = get_object_or_404(request.user.newsletter_set, pk=pk)
     if request.method == 'POST':
